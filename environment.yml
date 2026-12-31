@@ -1,0 +1,12 @@
+name: ssrd-blend
+channels: [conda-forge]
+dependencies:
+  - python=3.10
+  - numpy=1.26
+  - xarray=2025.6
+  - netcdf4=1.7
+  - pyyaml=6.0
+  - pytest
+  - pip
+  - pip:
+      - -e .

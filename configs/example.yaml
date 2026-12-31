@@ -1,0 +1,21 @@
+# Example configuration (paths are relative to this file).
+# Grid: (start, stop, n) as in numpy.linspace. Default = East Asia, 0.25 deg.
+grid:
+  lat: [50.0, 15.0, 141]
+  lon: [100.0, 150.0, 201]
+
+paths:
+  ecmwf_dir: /path/to/ecmwf_ssrd     # <dir>/YYYY/MM/YYYY-MM-DD_*.nc, accumulated ssrd (J m-2), steps 24..672 h
+  era5_dir: /path/to/era5_daily_ssrd # <dir>/YYYY-MM-DD_daily.nc, daily mean of hourly ssrd (J m-2)
+  work_dir: ../work
+  aligned: ../work/aligned.npz
+
+align:
+  years: [2015, 2024]
+  era5_scale: 2.4e-5        # daily mean of hourly J m-2  ->  MJ m-2 day-1
+  init_offset_days: 0       # lead 0 = initialisation date
+  subsample_every: 1        # keep every n-th initialisation
+  nlead: 28
+
+climatology:
+  n_harmonics: 3            # annual Fourier series, 7 coefficients per pixel
